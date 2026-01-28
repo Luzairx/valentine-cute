@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pattaya&family=Quicksand:wght@500;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff5f5;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        .font-pattaya {
+            font-family: 'Pattaya', sans-serif;
+        }
+
+        .transition-all {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Animasi melayang untuk stiker */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        #noButton {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 text-center">
+
+    <!-- Konten Utama -->
+    <div id="main-content" class="max-w-md w-full flex flex-col items-center">
+        <h1 id="question" class="text-4xl md:text-5xl font-pattaya text-pink-600 mb-8">
+            Will you be my valentine?
+        </h1>
+
+        <!-- Wadah Stiker -->
+        <div class="mb-10 flex justify-center h-48 w-full">
+            <img id="sticker" 
+                 src="https://media.tenor.com/Gp2PDF56kYcAAAAi/capoo-cat.gif" 
+                 alt="Cute Sticker" 
+                 class="floating h-full object-contain">
+        </div>
+
+        <!-- Wadah Tombol -->
+        <div id="button-container" class="flex flex-wrap items-center justify-center gap-4 relative w-full min-h-[100px]">
+            <button id="yesButton" 
+                    class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all z-10">
+                Yes
+            </button>
+            <button id="noButton" 
+                    class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all">
+                No
+            </button>
+        </div>
+    </div>
+
+    <!-- Halaman Sukses -->
+    <div id="success-content" class="hidden max-w-md w-full flex flex-col items-center">
+        <h1 class="text-4xl md:text-5xl font-pattaya text-pink-500 mb-8"> 
+            Knew you would say yes! ❤️
+        </h1>
+        <div class="mb-10 flex justify-center h-64">
+            <img src="https://media.tenor.com/CEI9UXBg4TwAAAAi/uwu.gif" 
+                 alt="Happy Sticker" 
+                 class="floating h-full object-contain">
+        </div>
+        <p class="text-pink-500 text-xl font-semibold">I love you! 💐</p>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('noButton');
+        const yesButton = document.getElementById('yesButton');
+        const sticker = document.getElementById('sticker');
+        const mainContent = document.getElementById('main-content');
+        const successContent = document.getElementById('success-content');
+
+        let noClickCount = 0;
+        let yesSize = 1;
+
+        // Daftar teks dan stiker yang berubah setiap klik 'No'
+        const stages = [
+            {
+                text: "Are you sure?",
+                sticker: "https://media.tenor.com/cFm52JJiB14AAAAi/blue-bugcat.gif"
+            },
+            {
+                text: "Think again!",
+                sticker: "https://media.tenor.com/Ly87GVX9qOIAAAAi/thanhhuyen.gif"
+            },
+            {
+                text: "Really sure?",
+                sticker: "https://media1.tenor.com/m/molY4aMW5uEAAAAC/thanhhuyen.gif"
+            },
+            {
+                text: "Last chance!",
+                sticker: "https://media.tenor.com/Q8aPB15EefQAAAAm/capoo-555.webp"
+            },
+            {
+                text: "Don't do this to me :(",
+                sticker: "https://media.tenor.com/BOfKhHh-ZNMAAAAM/capoo-bugcat.gif"
+            },
+            {
+                text: "You're breaking my heart",
+                sticker: "https://media.tenor.com/FCYXArk5DNYAAAAm/capoo-bugcat.webp"
+            },
+            {
+                text: "I'm gonna cry...",
+                sticker: "https://media.tenor.com/qzjLn_6vNhAAAAAm/capoo-bugcat.webp"
+            },
+            {
+                text: "Pwease? 🥺",
+                sticker: "https://media.tenor.com/AngOloWxtegAAAAi/cry-sad.gif"
+            }
+        ];
+
+        noButton.addEventListener('click', () => {
+            // 1. Ubah teks dan stiker berdasarkan urutan stage
+            if (noClickCount < stages.length) {
+                noButton.innerText = stages[noClickCount].text;
+                sticker.src = stages[noClickCount].sticker;
+            } else {
+                noButton.innerText = "Okay, just click YES!";
+                sticker.src = "https://media.tenor.com/rtlaa-nIAo4AAAAi/temasgif.gif";
+            }
+
+            // 2. Perbesar tombol Yes
+            yesSize += 0.45;
+            yesButton.style.transform = `scale(${yesSize})`;
+            
+            // Memberikan sedikit jarak tambahan seiring membesarnya tombol
+            yesButton.style.margin = `${yesSize * 10}px`;
+
+            // 3. Efek kabur/geser untuk tombol No
+            if (noClickCount > 2) {
+                const padding = 50;
+                const x = Math.random() * (window.innerWidth - noButton.offsetWidth - padding);
+                const y = Math.random() * (window.innerHeight - noButton.offsetHeight - padding);
+                
+                noButton.style.position = 'fixed';
+                noButton.style.left = Math.max(padding, x) + 'px';
+                noButton.style.top = Math.max(padding, y) + 'px';
+                noButton.style.zIndex = '50';
+            }
+
+            // 4. Jika sudah terlalu banyak klik, hilangkan tombol No
+            if (noClickCount >= 12) {
+                noButton.style.opacity = '0';
+                noButton.style.pointerEvents = 'none';
+            }
+
+            noClickCount++;
+        });
+
+        yesButton.addEventListener('click', () => {
+            mainContent.classList.add('hidden');
+            successContent.classList.remove('hidden');
+            document.body.style.backgroundColor = '#ffe3e8';
+        });
+    </script>
+</body>
+</html>
